@@ -18,13 +18,15 @@ import androidx.compose.ui.tooling.preview.Preview
 fun Counter(
     count: Int,
     onInc: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit = {}
 ) {
     val doubleCount = count * 2
 
     Column(modifier = modifier) {
         Text(text = "$count x 2 = $doubleCount")
         Button(onClick = onInc) { Text("Inc") }
+        content()
     }
 }
 
@@ -33,3 +35,12 @@ fun Counter(
 fun CounterPreview() {
     Counter(count = 3, onInc = {})
 }
+
+@Preview(showBackground = true)
+@Composable
+fun CounterWithChildrenPreview() {
+    Counter(count = 3, onInc = {}) {
+        Text("hi")
+    }
+}
+
