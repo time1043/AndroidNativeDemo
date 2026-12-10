@@ -1,12 +1,13 @@
 package com.time1043.androidnativedemo.ui.screens
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.time1043.androidnativedemo.ui.components.Counter
+import com.time1043.androidnativedemo.ui.viewmodel.HomeUiState
 import com.time1043.androidnativedemo.ui.viewmodel.HomeViewModel
 
 @Composable
@@ -15,8 +16,31 @@ fun HomeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
-    Column {
-        Text(text = "${uiState.count} x 2 = ${uiState.doubleCount}")
-        Button(onClick = viewModel::increment) { Text("Inc") }
-    }
+    HomeContent(
+        uiState = uiState,
+        onInc = viewModel::increment
+    )
+}
+
+@Composable
+private fun HomeContent(
+    uiState: HomeUiState,
+    onInc: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Counter(
+        count = uiState.count,
+        doubleCount = uiState.doubleCount,
+        onInc = onInc,
+        modifier = modifier
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun HomeContentPreview() {
+    HomeContent(
+        uiState = HomeUiState(count = 3),
+        onInc = {}
+    )
 }
