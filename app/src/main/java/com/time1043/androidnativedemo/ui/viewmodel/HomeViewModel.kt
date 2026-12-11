@@ -1,17 +1,26 @@
 package com.time1043.androidnativedemo.ui.viewmodel
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+
+data class HomeUiState(
+    val count: Int = 1,
+) {
+    val doubleCount: Int
+        get() = count * 2
+}
 
 class HomeViewModel : ViewModel() {
-    var count by mutableIntStateOf(1)
-        private set // read-only for outside
+    private val _uiState = MutableStateFlow(HomeUiState())
 
-    val doubleCount: Int get() = count * 2
+    val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
     fun increment() {
-        count++
+        _uiState.update { current ->
+            current.copy(count = current.count + 1)
+        }
     }
 }
